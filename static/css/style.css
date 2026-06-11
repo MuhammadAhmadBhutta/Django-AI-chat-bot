@@ -1,0 +1,132 @@
+/* ============================================================= */
+/*  Modern light theme – clean, ChatGPT-like sidebar & workspace */
+/* ============================================================= */
+
+:root {
+  --bg-workspace: #f8fafc;     /* very light gray */
+  --bg-sidebar:   #f1f5f9;     /* sidebar slightly darker */
+  --panel-bg:     #ffffff;     /* main panel */
+  --accent:       #6366f1;     /* indigo */
+  --accent-2:     #06b6d4;     /* cyan */
+  --muted:        #64748b;     /* muted text */
+  --text-main:    #0f172a;     /* dark text */
+  --user-bubble:  #e0f2fe;     /* light blue */
+  --ai-bubble:    #eef2ff;     /* light indigo */
+  --session-bg:   #ffffff;     /* session item background */
+  --border:       #e2e8f0;     /* light border */
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  --base-font-size: 16px;
+}
+
+/* Dark theme overrides */
+.theme-dark {
+  --bg-workspace: #0b1220;
+  --bg-sidebar: #071025;
+  --panel-bg: #0b1220;
+  --accent: #7c3aed;
+  --accent-2: #06b6d4;
+  --muted: #9aa6b2;
+  --text-main: #e6eef8;
+  --user-bubble: rgba(14,165,233,0.06);
+  --ai-bubble: rgba(124,58,237,0.05);
+  --session-bg: #071025;
+  --border: #12202b;
+}
+
+/* Indigo-leaning theme */
+.theme-indigo {
+  --bg-workspace: #eef2ff;
+  --bg-sidebar: #e0e7ff;
+  --panel-bg: #ffffff;
+  --accent: #3730a3; /* stronger indigo */
+  --accent-2: #4f46e5;
+  --muted: #475569;
+  --text-main: #0b1220;
+  --user-bubble: #f0f9ff;
+  --ai-bubble: #eef2ff;
+  --session-bg: #ffffff;
+  --border: #c7d2fe;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg-workspace);
+  color: var(--text-main);
+  font-family: var(--font-family);
+  font-size: var(--base-font-size);
+  line-height: 1.5;
+}
+
+/* subtle scrollbar for desktop browsers */
+::-webkit-scrollbar { height: 10px; width: 10px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+#sidebar {
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  padding: 1rem;
+}
+
+#main { background: var(--panel-bg); padding: 1.5rem; }
+
+/* Sidebar header */
+#sidebar h4 { margin: 0 0 0.5rem 0; color: var(--text-main); }
+
+/* New chat button: clear modern look */
+#newChatBtn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px dashed var(--border);
+  color: var(--accent-2);
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+}
+#newChatBtn:hover { background: rgba(99,102,241,0.06); }
+
+/* Session list container */
+#chatList { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.session-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: var(--session-bg);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+.session-item .title { flex: 1; font-weight: 600; }
+.session-item .meta { font-size: 0.8rem; color: var(--muted); }
+.session-item:hover { background: #fbfdff; }
+.session-item.active { box-shadow: 0 6px 18px rgba(99,102,241,0.08); border-left: 4px solid var(--accent); }
+
+/* Chat bubbles */
+.chat-bubble { max-width: 75%; padding: 0.75rem 1rem; margin: 0.5rem 0; border-radius: 12px; line-height: 1.4; }
+.chat-bubble.user { background: var(--user-bubble); color: var(--text-main); margin-left: auto; border: 1px solid rgba(99,102,241,0.18); }
+.chat-bubble.ai   { background: var(--ai-bubble);   color: var(--text-main); margin-right: auto; border: 1px solid rgba(99,102,241,0.12); }
+
+.spinner-border { color: var(--accent-2); }
+
+/* Typing cursor */
+@keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+.typing-cursor { animation: blink 1s steps(1) infinite; }
+
+pre code { background: #0b1220; color: #e6eef8; padding: 0.75rem; border-radius: 6px; display: block; }
+
+/* small utilities */
+.text-muted { color: var(--muted); }
+
+/* responsive tweaks */
+@media (max-width: 768px) {
+  #sidebar { display: none; }
+}
+
+/* ============================================================= */
